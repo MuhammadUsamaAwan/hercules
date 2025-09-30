@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { MantineReactTable, type MRT_ColumnDef, useMantineReactTable } from 'mantine-react-table';
 import { useMemo, useState } from 'react';
 import { AddActionIcon } from '~/components/add-action-icon';
+import { DeleteActionIcon } from '~/components/delete-action-icon';
 import { EditActionIcon } from '~/components/edit-action-icon';
 import { FormBuilder } from '~/components/form-builder';
 import { db, type MealDay } from '~/db';
@@ -63,12 +64,19 @@ function RouteComponent() {
         id: 'actions',
         header: 'Actions',
         Cell: ({ row }) => (
-          <EditActionIcon
-            onClick={() => {
-              setRowData(row.original);
-              toggleUpdateOpen();
-            }}
-          />
+          <Group>
+            <EditActionIcon
+              onClick={() => {
+                setRowData(row.original);
+                toggleUpdateOpen();
+              }}
+            />
+            <DeleteActionIcon
+              onConfirm={async () => {
+                await db.foods.delete(row.original.id);
+              }}
+            />
+          </Group>
         ),
       },
     ],

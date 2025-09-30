@@ -5,12 +5,11 @@ import { useState } from 'react';
 
 type DeleteActionIconProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   ButtonProps & {
-    resource: string;
     tooltip?: string;
     onConfirm?: () => Promise<void> | void;
   };
 
-export function DeleteActionIcon({ onConfirm, onClick, resource, ...props }: DeleteActionIconProps) {
+export function DeleteActionIcon({ onConfirm, onClick, ...props }: DeleteActionIconProps) {
   const [opened, { open, close }] = useDisclosure(false);
   const [isLoading, setIsLoading] = useState(false);
 
