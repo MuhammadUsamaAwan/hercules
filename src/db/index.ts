@@ -19,12 +19,20 @@ export type Food = {
   fats: number;
 };
 
+export type Meal = {
+  id: number;
+  name: string;
+  foodIds: number[];
+};
+
 export const db = new Dexie('HerculesDatabase') as Dexie & {
   measurements: EntityTable<Measurement, 'id'>;
   foods: EntityTable<Food, 'id'>;
+  meals: EntityTable<Meal, 'id'>;
 };
 
 db.version(1).stores({
   measurements: '++id, gender, age, height, weight, activityLevel',
   foods: '++id, name, amount, calories, protein, carbs, fats',
+  meals: '++id, name',
 });

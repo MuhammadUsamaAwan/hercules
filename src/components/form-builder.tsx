@@ -1,4 +1,13 @@
-import { Button, NumberInput, Select, type SelectProps, SimpleGrid, Stack, TextInput } from '@mantine/core';
+import {
+  Button,
+  MultiSelect,
+  NumberInput,
+  Select,
+  type SelectProps,
+  SimpleGrid,
+  Stack,
+  TextInput,
+} from '@mantine/core';
 import { useForm, zodResolver } from '@mantine/form';
 import type { ZodObject, ZodRawShape, z } from 'zod';
 import { camelCaseToTitleCase } from '~/utils/camel-case-to-title-case';
@@ -13,21 +22,7 @@ type FormBuilderProps<T extends ZodObject<ZodRawShape>> = {
   onSubmit?: (data: z.infer<T>) => void;
   fields?: {
     name: keyof z.infer<T>;
-    type:
-      | 'text'
-      | 'lov'
-      | 'multi lov'
-      | 'select'
-      | 'checkbox group'
-      | 'date'
-      | 'long text'
-      | 'checkbox'
-      | 'year'
-      | 'phone'
-      | 'email'
-      | 'number'
-      | 'file'
-      | 'month';
+    type: 'text' | 'number' | 'select' | 'multi select';
     label?: string;
     // biome-ignore lint/suspicious/noExplicitAny: too difficult to type
     queryOptions?: any;
@@ -91,6 +86,19 @@ export function FormBuilder<T extends ZodObject<ZodRawShape>>({
               case 'select':
                 return (
                   <Select
+                    key={form.key(f.name)}
+                    label={label}
+                    placeholder={`Select ${label}`}
+                    {...form.getInputProps(f.name)}
+                    withAsterisk={isFieldRequired(f.name)}
+                    limit={15}
+                    searchable
+                    data={f.data}
+                  />
+                );
+              case 'multi select':
+                return (
+                  <MultiSelect
                     key={form.key(f.name)}
                     label={label}
                     placeholder={`Select ${label}`}

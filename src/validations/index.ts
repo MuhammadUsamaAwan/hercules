@@ -25,3 +25,12 @@ export const addFoodSchema = z.object({
 export const editFoodSchema = addFoodSchema.extend({
   id: numberSchema,
 });
+
+export const addMealSchema = z.object({
+  name: stringSchema,
+  foodIds: numberSchema.array(),
+});
+
+export const editMealSchema = addMealSchema.extend({
+  id: numberSchema,
+});

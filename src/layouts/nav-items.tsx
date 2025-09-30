@@ -1,5 +1,5 @@
 import { NavLink } from '@mantine/core';
-import { IconEggCracked, IconGauge, IconRuler2 } from '@tabler/icons-react';
+import { IconChefHat, IconEggCracked, IconGauge, IconRuler2 } from '@tabler/icons-react';
 import { Link, useLocation } from '@tanstack/react-router';
 
 const navItems = [
@@ -9,14 +9,19 @@ const navItems = [
     href: '/',
   },
   {
-    name: 'Measurements',
-    icon: <IconRuler2 size={16} stroke={1.5} />,
-    href: '/measurements',
+    name: 'Meals',
+    icon: <IconChefHat size={16} stroke={1.5} />,
+    href: '/meals',
   },
   {
     name: 'Foods',
     icon: <IconEggCracked size={16} stroke={1.5} />,
     href: '/foods',
+  },
+  {
+    name: 'Measurements',
+    icon: <IconRuler2 size={16} stroke={1.5} />,
+    href: '/measurements',
   },
 ];
 

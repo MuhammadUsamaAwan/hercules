@@ -87,7 +87,7 @@ function RouteComponent() {
             },
             {
               name: 'amount',
-              label: 'Amount(g/ml)',
+              label: 'Amount(g)',
               type: 'number',
             },
             {
@@ -123,6 +123,7 @@ function RouteComponent() {
             },
             {
               name: 'amount',
+              label: 'Amount(g)',
               type: 'number',
             },
             {
