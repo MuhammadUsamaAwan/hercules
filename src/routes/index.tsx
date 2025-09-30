@@ -1,6 +1,8 @@
-import { Anchor, SimpleGrid, Stack } from '@mantine/core';
+import { Anchor, Group, SimpleGrid, Stack } from '@mantine/core';
+import { DateInput } from '@mantine/dates';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useState } from 'react';
 import { Stat } from '~/components/stat';
 import { db } from '~/db';
 import { calculateBMI } from '~/utils/calculate-bmi';
@@ -14,6 +16,7 @@ export const Route = createFileRoute('/')({
 function RouteComponent() {
   const measurements = useLiveQuery(() => db.measurements.toArray());
   const measurement = measurements?.[0];
+  const [date, setDate] = useState<Date | null>(new Date());
 
   if (!measurement) {
     return (
@@ -46,6 +49,9 @@ function RouteComponent() {
           value={`${calculateMacros(measurement.weight, calculateMaintenanceCalories(measurement) - 500).fatGrams} g`}
         />
       </SimpleGrid>
+      <Group justify='end'>
+        <DateInput value={date} onChange={setDate} maxDate={new Date()} />
+      </Group>
     </Stack>
   );
 }

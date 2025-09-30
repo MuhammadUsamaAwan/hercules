@@ -35,3 +35,13 @@ export const numberSchemaOptional = z.preprocess(val => {
   }
   return val;
 }, z.number({ message: 'Invalid value' }).optional().nullable());
+
+export const dateSchema = z.preprocess(
+  val => {
+    if (typeof val === 'string') {
+      return val.trim() === '' ? undefined : new Date(val.trim());
+    }
+    return val;
+  },
+  z.date({ required_error: 'Required', message: 'Invalid date' })
+);

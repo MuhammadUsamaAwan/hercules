@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as MeasurementsRouteImport } from './routes/measurements'
 import { Route as MealsRouteImport } from './routes/meals'
+import { Route as MealDaysRouteImport } from './routes/meal-days'
 import { Route as FoodsRouteImport } from './routes/foods'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -22,6 +23,11 @@ const MeasurementsRoute = MeasurementsRouteImport.update({
 const MealsRoute = MealsRouteImport.update({
   id: '/meals',
   path: '/meals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MealDaysRoute = MealDaysRouteImport.update({
+  id: '/meal-days',
+  path: '/meal-days',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoodsRoute = FoodsRouteImport.update({
@@ -38,12 +44,14 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/foods': typeof FoodsRoute
+  '/meal-days': typeof MealDaysRoute
   '/meals': typeof MealsRoute
   '/measurements': typeof MeasurementsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/foods': typeof FoodsRoute
+  '/meal-days': typeof MealDaysRoute
   '/meals': typeof MealsRoute
   '/measurements': typeof MeasurementsRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/foods': typeof FoodsRoute
+  '/meal-days': typeof MealDaysRoute
   '/meals': typeof MealsRoute
   '/measurements': typeof MeasurementsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/foods' | '/meals' | '/measurements'
+  fullPaths: '/' | '/foods' | '/meal-days' | '/meals' | '/measurements'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/foods' | '/meals' | '/measurements'
-  id: '__root__' | '/' | '/foods' | '/meals' | '/measurements'
+  to: '/' | '/foods' | '/meal-days' | '/meals' | '/measurements'
+  id: '__root__' | '/' | '/foods' | '/meal-days' | '/meals' | '/measurements'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FoodsRoute: typeof FoodsRoute
+  MealDaysRoute: typeof MealDaysRoute
   MealsRoute: typeof MealsRoute
   MeasurementsRoute: typeof MeasurementsRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/meals'
       fullPath: '/meals'
       preLoaderRoute: typeof MealsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meal-days': {
+      id: '/meal-days'
+      path: '/meal-days'
+      fullPath: '/meal-days'
+      preLoaderRoute: typeof MealDaysRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foods': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FoodsRoute: FoodsRoute,
+  MealDaysRoute: MealDaysRoute,
   MealsRoute: MealsRoute,
   MeasurementsRoute: MeasurementsRoute,
 }

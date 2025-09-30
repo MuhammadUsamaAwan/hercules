@@ -1,5 +1,5 @@
 import z from 'zod';
-import { numberSchema, stringSchema } from './common';
+import { dateSchema, numberSchema, stringSchema } from './common';
 
 export const addMeasurementSchema = z.object({
   gender: stringSchema,
@@ -32,5 +32,15 @@ export const addMealSchema = z.object({
 });
 
 export const editMealSchema = addMealSchema.extend({
+  id: numberSchema,
+});
+
+export const addMealDaySchema = z.object({
+  date: dateSchema,
+  timeOfDay: stringSchema,
+  mealIds: numberSchema.array(),
+});
+
+export const editMealDaySchema = addMealDaySchema.extend({
   id: numberSchema,
 });

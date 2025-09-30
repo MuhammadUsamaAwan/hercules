@@ -8,6 +8,7 @@ import {
   Stack,
   TextInput,
 } from '@mantine/core';
+import { DatePickerInput } from '@mantine/dates';
 import { useForm, zodResolver } from '@mantine/form';
 import type { ZodObject, ZodRawShape, z } from 'zod';
 import { camelCaseToTitleCase } from '~/utils/camel-case-to-title-case';
@@ -22,7 +23,7 @@ type FormBuilderProps<T extends ZodObject<ZodRawShape>> = {
   onSubmit?: (data: z.infer<T>) => void;
   fields?: {
     name: keyof z.infer<T>;
-    type: 'text' | 'number' | 'select' | 'multi select';
+    type: 'text' | 'number' | 'select' | 'multi select' | 'date';
     label?: string;
     // biome-ignore lint/suspicious/noExplicitAny: too difficult to type
     queryOptions?: any;
@@ -107,6 +108,17 @@ export function FormBuilder<T extends ZodObject<ZodRawShape>>({
                     limit={15}
                     searchable
                     data={f.data}
+                  />
+                );
+              case 'date':
+                return (
+                  <DatePickerInput
+                    key={form.key(f.name)}
+                    label={label}
+                    placeholder={`Enter ${label}`}
+                    {...form.getInputProps(f.name)}
+                    withAsterisk={isFieldRequired(f.name)}
+                    valueFormat='DD MMM YY'
                   />
                 );
               default:
