@@ -21,7 +21,6 @@ export const Route = createFileRoute('/meal-days')({
 function RouteComponent() {
   const data = useMealDaysWithDetails();
   const meals = useLiveQuery(() => db.meals.toArray());
-  const foods = useLiveQuery(() => db.foods.toArray());
   const [addOpened, { toggle: toggleAddOpen }] = useDisclosure(false);
   const [updateOpened, { toggle: toggleUpdateOpen }] = useDisclosure(false);
   const [rowData, setRowData] = useState<MealDay>();
@@ -115,7 +114,7 @@ function RouteComponent() {
             {
               name: 'mealIds',
               type: 'multi select',
-              data: foods?.map(f => ({ value: f.id.toString(), label: f.name })),
+              data: meals?.map(m => ({ value: m.id.toString(), label: m.name })),
             },
           ]}
         />
@@ -141,7 +140,7 @@ function RouteComponent() {
             {
               name: 'mealIds',
               type: 'multi select',
-              data: foods?.map(f => ({ value: f.id.toString(), label: f.name })),
+              data: meals?.map(m => ({ value: m.id.toString(), label: m.name })),
             },
           ]}
           initialValues={rowData}
