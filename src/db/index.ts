@@ -6,6 +6,7 @@ export type Measurement = {
   age: number;
   height: number;
   weight: number;
+  activityLevel: string;
 };
 
 export const db = new Dexie('HerculesDatabase') as Dexie & {
@@ -13,5 +14,5 @@ export const db = new Dexie('HerculesDatabase') as Dexie & {
 };
 
 db.version(1).stores({
-  measurements: '++id, gender, age, height, weight',
+  measurements: '++id, gender, age, height, weight, activityLevel',
 });

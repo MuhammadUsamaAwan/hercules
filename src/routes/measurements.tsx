@@ -40,6 +40,10 @@ function RouteComponent() {
         header: 'Weight(kg)',
       },
       {
+        accessorKey: 'activityLevel',
+        header: 'Activity Level',
+      },
+      {
         id: 'actions',
         header: 'Actions',
         Cell: ({ row }) => (
@@ -93,6 +97,11 @@ function RouteComponent() {
               label: 'Weight(kg)',
               type: 'number',
             },
+            {
+              name: 'activityLevel',
+              type: 'select',
+              data: ['Sedentary', 'Light', 'Moderate', 'Active', 'Very Active'],
+            },
           ]}
         />
       </Modal>
@@ -120,6 +129,11 @@ function RouteComponent() {
               name: 'weight',
               label: 'Weight(kg)',
               type: 'number',
+            },
+            {
+              name: 'activityLevel',
+              type: 'select',
+              data: ['Sedentary', 'Light', 'Moderate', 'Active', 'Very Active'],
             },
           ]}
           initialValues={rowData}

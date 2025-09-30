@@ -6,6 +6,7 @@ export const addMeasurementSchema = z.object({
   age: numberSchema,
   height: numberSchema,
   weight: numberSchema,
+  activityLevel: stringSchema,
 });
 
 export const editMeasurementSchema = addMeasurementSchema.extend({
