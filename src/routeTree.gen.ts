@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as MeasurementsRouteImport } from './routes/measurements'
+import { Route as FoodsRouteImport } from './routes/foods'
 import { Route as IndexRouteImport } from './routes/index'
 
 const MeasurementsRoute = MeasurementsRouteImport.update({
   id: '/measurements',
   path: '/measurements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodsRoute = FoodsRouteImport.update({
+  id: '/foods',
+  path: '/foods',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,27 +31,31 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/foods': typeof FoodsRoute
   '/measurements': typeof MeasurementsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/foods': typeof FoodsRoute
   '/measurements': typeof MeasurementsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/foods': typeof FoodsRoute
   '/measurements': typeof MeasurementsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/measurements'
+  fullPaths: '/' | '/foods' | '/measurements'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/measurements'
-  id: '__root__' | '/' | '/measurements'
+  to: '/' | '/foods' | '/measurements'
+  id: '__root__' | '/' | '/foods' | '/measurements'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FoodsRoute: typeof FoodsRoute
   MeasurementsRoute: typeof MeasurementsRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/measurements'
       fullPath: '/measurements'
       preLoaderRoute: typeof MeasurementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foods': {
+      id: '/foods'
+      path: '/foods'
+      fullPath: '/foods'
+      preLoaderRoute: typeof FoodsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FoodsRoute: FoodsRoute,
   MeasurementsRoute: MeasurementsRoute,
 }
 export const routeTree = rootRouteImport

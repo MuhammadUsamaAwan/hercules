@@ -9,10 +9,22 @@ export type Measurement = {
   activityLevel: string;
 };
 
+export type Food = {
+  name: string;
+  id: number;
+  amount: number;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fats: number;
+};
+
 export const db = new Dexie('HerculesDatabase') as Dexie & {
   measurements: EntityTable<Measurement, 'id'>;
+  foods: EntityTable<Food, 'id'>;
 };
 
 db.version(1).stores({
   measurements: '++id, gender, age, height, weight, activityLevel',
+  foods: '++id, name, amount, calories, protein, carbs, fats',
 });

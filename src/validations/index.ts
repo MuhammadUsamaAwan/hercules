@@ -12,3 +12,16 @@ export const addMeasurementSchema = z.object({
 export const editMeasurementSchema = addMeasurementSchema.extend({
   id: numberSchema,
 });
+
+export const addFoodSchema = z.object({
+  name: stringSchema,
+  amount: numberSchema,
+  calories: numberSchema,
+  protein: numberSchema,
+  carbs: numberSchema,
+  fats: numberSchema,
+});
+
+export const editFoodSchema = addFoodSchema.extend({
+  id: numberSchema,
+});

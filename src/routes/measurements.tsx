@@ -72,7 +72,7 @@ function RouteComponent() {
         {data?.length === 0 && <AddActionIcon onClick={toggleAddOpen} />}
       </Group>
       <MantineReactTable table={table} />
-      <Modal size='xl' opened={addOpened} onClose={toggleAddOpen} title='Add Designation'>
+      <Modal size='xl' opened={addOpened} onClose={toggleAddOpen} title='Add Measurement'>
         <FormBuilder
           schema={addMeasurementSchema}
           onSubmit={val => db.measurements.add(val).then(() => toggleAddOpen())}
@@ -105,7 +105,7 @@ function RouteComponent() {
           ]}
         />
       </Modal>
-      <Modal size='xl' opened={updateOpened} onClose={toggleUpdateOpen} title='Update Designation'>
+      <Modal size='xl' opened={updateOpened} onClose={toggleUpdateOpen} title='Update Measurement'>
         <FormBuilder
           schema={editMeasurementSchema}
           onSubmit={val => db.measurements.update(val.id, val).then(() => toggleUpdateOpen())}
