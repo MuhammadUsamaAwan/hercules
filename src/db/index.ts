@@ -27,7 +27,7 @@ export type Meal = {
 
 export type MealDay = {
   id: number;
-  date: string;
+  date: Date;
   timeOfDay: string;
   mealIds: number[];
 };

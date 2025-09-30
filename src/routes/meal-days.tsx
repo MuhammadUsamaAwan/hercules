@@ -8,6 +8,7 @@ import { AddActionIcon } from '~/components/add-action-icon';
 import { EditActionIcon } from '~/components/edit-action-icon';
 import { FormBuilder } from '~/components/form-builder';
 import { db, type MealDay } from '~/db';
+import { useMealDaysWithDetails } from '~/hooks/use-meal-days-with-details';
 import { formatDate } from '~/utils/format-date';
 import { keyBy } from '~/utils/key-by';
 import { addMealDaySchema, editMealDaySchema } from '~/validations';
@@ -17,7 +18,7 @@ export const Route = createFileRoute('/meal-days')({
 });
 
 function RouteComponent() {
-  const data = useLiveQuery(() => db.mealDays.toArray());
+  const data = useMealDaysWithDetails();
   const meals = useLiveQuery(() => db.meals.toArray());
   const foods = useLiveQuery(() => db.foods.toArray());
   const [addOpened, { toggle: toggleAddOpen }] = useDisclosure(false);
@@ -39,9 +40,24 @@ function RouteComponent() {
         Cell: ({ row }) => formatDate(row.original.date),
       },
       {
-        id: 'meals',
+        accessorKey: 'meals',
         header: 'Meals',
-        Cell: ({ row }) => row.original.mealIds.map(m => mealsById[String(m)]?.name).join(', '),
+      },
+      {
+        accessorKey: 'totalCalories',
+        header: 'Total Calories(g)',
+      },
+      {
+        accessorKey: 'totalProtein',
+        header: 'Protein(g)',
+      },
+      {
+        accessorKey: 'totalCarbs',
+        header: 'Carbs(g)',
+      },
+      {
+        accessorKey: 'totalFats',
+        header: 'Fats(g)',
       },
       {
         id: 'actions',
@@ -75,7 +91,9 @@ function RouteComponent() {
       <Modal size='xl' opened={addOpened} onClose={toggleAddOpen} title='Add Meal Day'>
         <FormBuilder
           schema={addMealDaySchema}
-          onSubmit={val => db.mealDays.add({ ...val, date: val.date.toISOString() }).then(() => toggleAddOpen())}
+          onSubmit={val =>
+            db.mealDays.add({ ...val, mealIds: val.mealIds.map(m => Number(m)) }).then(() => toggleAddOpen())
+          }
           fields={[
             {
               name: 'date',
@@ -98,7 +116,9 @@ function RouteComponent() {
         <FormBuilder
           schema={editMealDaySchema}
           onSubmit={val =>
-            db.mealDays.update(val.id, { ...val, date: val.date.toISOString() }).then(() => toggleUpdateOpen())
+            db.mealDays
+              .update(val.id, { ...val, mealIds: val.mealIds.map(m => Number(m)) })
+              .then(() => toggleUpdateOpen())
           }
           fields={[
             {
@@ -116,7 +136,7 @@ function RouteComponent() {
               data: foods?.map(f => ({ value: f.id.toString(), label: f.name })),
             },
           ]}
-          initialValues={{ ...rowData, date: rowData?.date ? new Date(rowData?.date) : null }}
+          initialValues={rowData}
         />
       </Modal>
     </Stack>

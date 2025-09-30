@@ -7,7 +7,8 @@ import { useMemo, useState } from 'react';
 import { AddActionIcon } from '~/components/add-action-icon';
 import { EditActionIcon } from '~/components/edit-action-icon';
 import { FormBuilder } from '~/components/form-builder';
-import { db, type Meal } from '~/db';
+import { db } from '~/db';
+import { type MealWithMacros, useMealsWithMacros } from '~/hooks/use-meals-with-macros';
 import { addMealSchema, editMealSchema } from '~/validations';
 
 export const Route = createFileRoute('/meals')({
@@ -15,18 +16,36 @@ export const Route = createFileRoute('/meals')({
 });
 
 function RouteComponent() {
-  const data = useLiveQuery(() => db.meals.toArray());
+  const data = useMealsWithMacros();
   const foods = useLiveQuery(() => db.foods.toArray());
   const [addOpened, { toggle: toggleAddOpen }] = useDisclosure(false);
   const [updateOpened, { toggle: toggleUpdateOpen }] = useDisclosure(false);
-  const [rowData, setRowData] = useState<Meal>();
+  const [rowData, setRowData] = useState<MealWithMacros>();
+
+  console.log(data);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: no need
-  const columns = useMemo<MRT_ColumnDef<Meal>[]>(
+  const columns = useMemo<MRT_ColumnDef<MealWithMacros>[]>(
     () => [
       {
         accessorKey: 'name',
         header: 'Name',
+      },
+      {
+        accessorKey: 'totalCalories',
+        header: 'Total Calories(g)',
+      },
+      {
+        accessorKey: 'totalProtein',
+        header: 'Protein(g)',
+      },
+      {
+        accessorKey: 'totalCarbs',
+        header: 'Carbs(g)',
+      },
+      {
+        accessorKey: 'totalFats',
+        header: 'Fats(g)',
       },
       {
         id: 'actions',
@@ -60,7 +79,9 @@ function RouteComponent() {
       <Modal size='xl' opened={addOpened} onClose={toggleAddOpen} title='Add Meal'>
         <FormBuilder
           schema={addMealSchema}
-          onSubmit={val => db.meals.add(val).then(() => toggleAddOpen())}
+          onSubmit={val =>
+            db.meals.add({ ...val, foodIds: val.foodIds.map(f => Number(f)) }).then(() => toggleAddOpen())
+          }
           fields={[
             {
               name: 'name',
@@ -77,7 +98,9 @@ function RouteComponent() {
       <Modal size='xl' opened={updateOpened} onClose={toggleUpdateOpen} title='Update Meal'>
         <FormBuilder
           schema={editMealSchema}
-          onSubmit={val => db.meals.update(val.id, val).then(() => toggleUpdateOpen())}
+          onSubmit={val =>
+            db.meals.update(val.id, { ...val, foodIds: val.foodIds.map(f => Number(f)) }).then(() => toggleUpdateOpen())
+          }
           fields={[
             {
               name: 'name',
